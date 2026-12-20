@@ -8,7 +8,7 @@ ROOT = $(realpath ../../../..)
 
 # `dusty cam` from this checkout (../cli next to firmware/), so a build always
 # uses the generator that matches this tree. Override with DUSTY=... if needed.
-DUSTY ?= python3 $(ROOT)/../cli/dusty_cam/cli.py
+DUSTY ?= python3 $(ROOT)/../cli/bdusty_cam/cli.py
 PORT ?= /dev/serial/by-id/usb-EXAMPLE-if00
 
 # podman (rootless) if present, else docker. Rootless podman needs

@@ -1,6 +1,6 @@
-# dusty-cam CLI (`dusty cam`)
+# bdusty-cam CLI (`bdusty cam`)
 
-Workstation tool for the dusty-cam cameras: it turns `~/.dusty/config.toml`
+Workstation tool for the bdusty-cam cameras: it turns `~/.dusty/config.toml`
 and `~/.dusty/secrets.toml` into each camera's generated `secrets.py` /
 `sdkconfig.secrets`, seeds the camera's tuning on the hub, bundles the
 MicroPython app, stages builds for pull OTA, and writes the phone app's
@@ -8,29 +8,29 @@ MicroPython app, stages builds for pull OTA, and writes the phone app's
 
 ## Install
 
-As a plugin of the `dusty` CLI (adds `dusty cam`):
+As a plugin of the `bdusty` CLI (adds `bdusty cam`):
 
 ```sh
-uv tool install "dusty @ git+https://github.com/owlmoshpit/dusty" \
-  --with "dusty-cam @ git+https://github.com/owlmoshpit/dusty-cam#subdirectory=cli"
+uv tool install "bdusty @ git+https://github.com/bdustyorg/bdusty" \
+  --with "bdusty-cam @ git+https://github.com/bdustyorg/bdusty-cam#subdirectory=cli"
 ```
 
-The package registers `cam` under the `dusty.plugins` entry-point group; the
-core calls `dusty_cam.plugin.register(subparsers)`. The same package also
-installs a standalone `dusty-cam` command with identical flags, and runs
+The package registers `cam` under the `bdusty.plugins` entry-point group; the
+core calls `bdusty_cam.plugin.register(subparsers)`. The same package also
+installs a standalone `bdusty-cam` command with identical flags, and runs
 without installing at all:
 
 ```sh
-python3 cli/dusty_cam/cli.py --help          # from a checkout
-python3 -m dusty_cam --help                  # with cli/ on PYTHONPATH
+python3 cli/bdusty_cam/cli.py --help          # from a checkout
+python3 -m bdusty_cam --help                  # with cli/ on PYTHONPATH
 ```
 
 ## Use
 
 ```sh
-dusty cam firmware/cameras/n6cam --stage     # generate secrets, bundle, stage for OTA
-dusty cam firmware/cameras/rt1062cam --no-bundle
-dusty cam --phone-json                       # ~/.dusty/dusty_phone.json for the app
+bdusty cam firmware/cameras/n6cam --stage     # generate secrets, bundle, stage for OTA
+bdusty cam firmware/cameras/rt1062cam --no-bundle
+bdusty cam --phone-json                       # ~/.dusty/dusty_phone.json for the app
 ```
 
 Configuration lives in `~/.dusty/` (override with `DUSTY_DIR`):

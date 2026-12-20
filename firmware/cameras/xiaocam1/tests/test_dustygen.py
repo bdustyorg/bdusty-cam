@@ -3,7 +3,7 @@
 Runs dustygen as a real subprocess against a temp DUSTY_DIR, a temp
 SENSORHUB_DIR and a temp copy of the camera dir (env vars DUSTY_DIR /
 SENSORHUB_DIR override the real ~/.dusty and the hub's data dir — see
-cli/dusty_cam/cli.py). No board, no network, no real secrets are read or written.
+cli/bdusty_cam/cli.py). No board, no network, no real secrets are read or written.
 
     python3 -m unittest discover -s cameras/xiaocam1/tests -v
 """
@@ -20,12 +20,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]                      # .../tests -> xiaocam1 -> cameras -> firmware/
 def _dustygen():
-    """The `dusty cam` CLI, always from this checkout (<repo>/cli/dusty_cam),
+    """The `dusty cam` CLI, always from this checkout (<repo>/cli/bdusty_cam),
     never whatever `dusty`/`dusty-cam` happens to be on PATH: an installed
     copy could be older than the code under test. DUSTY_CAM_CLI may point at
     another cli/ directory. Tests needing it skip when it is missing."""
     cli = Path(os.environ.get('DUSTY_CAM_CLI') or REPO.parent / 'cli')
-    script = cli / 'dusty_cam' / 'cli.py'
+    script = cli / 'bdusty_cam' / 'cli.py'
     if script.is_file():
         return [sys.executable, str(script)]
     return None
@@ -70,7 +70,7 @@ blob_token = "BLOBTOK123"
 class DustygenEspidfTestCase(unittest.TestCase):
     def setUp(self):
         if DUSTYGEN_CMD is None:
-            self.skipTest('cli/dusty_cam not found next to firmware/ (or set DUSTY_CAM_CLI)')
+            self.skipTest('cli/bdusty_cam not found next to firmware/ (or set DUSTY_CAM_CLI)')
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         root = Path(self.tmp.name)

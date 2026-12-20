@@ -3,20 +3,20 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "dusty-cam"
+name = "bdusty-cam"
 version = "0.1.0"
-description = "dusty cam: camera config, secrets, bundling and OTA staging for the dusty-cam cameras"
+description = "bdusty cam: camera config, secrets, bundling and OTA staging for the bdusty-cam cameras"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"          # tomllib
 dependencies = []                   # stdlib only, deliberately
 
 [project.scripts]
-dusty-cam = "dusty_cam.cli:main"
+bdusty-cam = "bdusty_cam.cli:main"
 
-# `dusty cam ...` when the dusty core is installed: core calls register(subparsers).
-[project.entry-points."dusty.plugins"]
-cam = "dusty_cam.plugin"
+# `bdusty cam ...` when the bdusty core is installed: core calls register(subparsers).
+[project.entry-points."bdusty.plugins"]
+cam = "bdusty_cam.plugin"
 
 [tool.hatch.build.targets.wheel]
-packages = ["dusty_cam"]
+packages = ["bdusty_cam"]

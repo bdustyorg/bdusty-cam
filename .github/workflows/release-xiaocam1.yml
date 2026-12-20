@@ -16,12 +16,12 @@ jobs:
       - name: Check out the repo
         uses: actions/checkout@v7
 
-      # dusty cam (cli/) runs from this checkout: the Makefile's DUSTY points
-      # at ../cli/dusty_cam/cli.py, so the generator always matches the tree.
+      # bdusty cam (cli/) runs from this checkout: the Makefile's DUSTY points
+      # at ../cli/bdusty_cam/cli.py, so the generator always matches the tree.
       - name: Create disposable blank-build configuration
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/dusty" "$RUNNER_TEMP/sensorhub"
+          mkdir -p "$RUNNER_TEMP/bdusty" "$RUNNER_TEMP/sensorhub"
           printf '%s\n' \
             '[server]' \
             'host = "unused.invalid"' \
@@ -30,7 +30,7 @@ jobs:
             'gate_port = 8089' \
             '' \
             '[camera.xiaocam1]' \
-            > "$RUNNER_TEMP/dusty/config.toml"
+            > "$RUNNER_TEMP/bdusty/config.toml"
           printf '%s\n' \
             '[hotspot]' \
             'ssid = "DUSTYCAM_RELEASE_SENTINEL_SSID"' \
@@ -38,7 +38,7 @@ jobs:
             '' \
             '[sensorhub]' \
             'blob_token = "DUSTYCAM_RELEASE_SENTINEL_TOKEN"' \
-            > "$RUNNER_TEMP/dusty/secrets.toml"
+            > "$RUNNER_TEMP/bdusty/secrets.toml"
 
       - name: Test release tooling
         working-directory: firmware
@@ -46,7 +46,7 @@ jobs:
 
       - name: Build and package credential-free firmware
         env:
-          DUSTY_DIR: ${{ runner.temp }}/dusty
+          DUSTY_DIR: ${{ runner.temp }}/bdusty
           SENSORHUB_DIR: ${{ runner.temp }}/sensorhub
         run: make -C firmware/cameras/xiaocam1/software/app web-release ENGINE=docker
 

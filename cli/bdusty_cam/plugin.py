@@ -1,14 +1,14 @@
-"""`dusty cam ...`: the camera CLI as a plugin of the dusty core.
+"""`bdusty cam ...`: the camera CLI as a plugin of the bdusty core.
 
-The core loads every entry point in the `dusty.plugins` group and calls its
+The core loads every entry point in the `bdusty.plugins` group and calls its
 `register(subparsers)`. This one adds a `cam` subcommand that takes exactly the
-flags of the standalone `dusty-cam` command and sets `func`, which the core
+flags of the standalone `bdusty-cam` command and sets `func`, which the core
 calls with the parsed arguments.
 """
 from . import cli
 
 NAME = 'cam'
-HELP = 'cameras: config, secrets, bundling and OTA staging (dusty-cam)'
+HELP = 'cameras: config, secrets, bundling and OTA staging (bdusty-cam)'
 
 
 def register(subparsers):

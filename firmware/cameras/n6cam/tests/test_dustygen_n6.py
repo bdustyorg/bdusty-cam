@@ -4,7 +4,7 @@ camera now needs the same [hotspot] handling as xiaocam1's espidf path
 — see cameras/xiaocam1/tests/test_dustygen.py, which this mirrors).
 
 Runs dustygen as a real subprocess against a temp DUSTY_DIR and a temp
-SENSORHUB_DIR (env overrides — see cli/dusty_cam/cli.py's DUSTY_DIR/SENSORHUB_DIR).
+SENSORHUB_DIR (env overrides — see cli/bdusty_cam/cli.py's DUSTY_DIR/SENSORHUB_DIR).
 NEVER run against the real ~/.dusty: it has no [hotspot] yet and dustygen
 would exit non-zero (see test_missing_hotspot_section_fails_with_hint below
 for exactly that behaviour, deliberately, in a temp dir).
@@ -30,12 +30,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]                      # .../tests -> n6cam -> cameras -> firmware/
 def _dustygen():
-    """The `dusty cam` CLI, always from this checkout (<repo>/cli/dusty_cam),
+    """The `dusty cam` CLI, always from this checkout (<repo>/cli/bdusty_cam),
     never whatever `dusty`/`dusty-cam` happens to be on PATH: an installed
     copy could be older than the code under test. DUSTY_CAM_CLI may point at
     another cli/ directory. Tests needing it skip when it is missing."""
     cli = Path(os.environ.get('DUSTY_CAM_CLI') or REPO.parent / 'cli')
-    script = cli / 'dusty_cam' / 'cli.py'
+    script = cli / 'bdusty_cam' / 'cli.py'
     if script.is_file():
         return [sys.executable, str(script)]
     return None
@@ -89,7 +89,7 @@ blob_token = "BLOBTOK123"
 class DustygenN6TestCase(unittest.TestCase):
     def setUp(self):
         if DUSTYGEN_CMD is None:
-            self.skipTest('cli/dusty_cam not found next to firmware/ (or set DUSTY_CAM_CLI)')
+            self.skipTest('cli/bdusty_cam not found next to firmware/ (or set DUSTY_CAM_CLI)')
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         root = Path(self.tmp.name)

@@ -1,6 +1,6 @@
-# dusty-cam: notes for agents
+# bdusty-cam: notes for agents
 
-Camera firmware, phone app, camera contracts, the `dusty cam` CLI plugin, an
+Camera firmware, phone app, camera contracts, the `bdusty cam` CLI plugin, an
 experimental hub, and the camera web pages. Read `README.md` first, then the
 README (and `AGENTS.md`, where there is one) of the part you touch:
 `cameras/n6cam/AGENTS.md` has the N6 bench notes.
@@ -11,11 +11,11 @@ README (and `AGENTS.md`, where there is one) of the part you touch:
 |---|---|
 | `firmware/cameras/<id>/` | `camera.toml` (manifest), `software/app/`, `tests/`, README with the standard mapping |
 | `firmware/runtime/micropython/` | shared MicroPython modules; `contract.py` is generated |
-| `firmware/runtime/espidf/` | shared ESP-IDF components; `dusty_contract.h` is generated; host tests in `runtime/espidf/tests` |
+| `firmware/runtime/espidf/` | shared ESP-IDF components; `bdusty_contract.h` is generated; host tests in `runtime/espidf/tests` |
 | `firmware/docs/` | the camera standard, recipe, phone-app plan and status |
 | `phone/` | Android app; `src/com/dustycam/phone/Contract.java` is generated |
-| `contracts/` | TOML sources, `gen/`, `tools/contractgen`; `mesh/lines.toml` is vendored from dusty core |
-| `cli/dusty_cam/` | `cli.py` (all logic, also runs as a script), `plugin.py` (`register(subparsers)`) |
+| `contracts/` | TOML sources, `gen/`, `tools/contractgen`; `mesh/lines.toml` is vendored from bdusty core |
+| `cli/bdusty_cam/` | `cli.py` (all logic, also runs as a script), `plugin.py` (`register(subparsers)`) |
 | `hub/` | experimental FastAPI hub with its own `uv`-managed `.venv` |
 | `site/` | static pages, vendored esp-web-tools, pinned firmware `release.json` |
 
@@ -28,14 +28,14 @@ make site-check
 make privacy       # before every push; must print 0 findings
 ```
 
-Never edit a generated file (`contract.py`, `dusty_contract.h`,
+Never edit a generated file (`contract.py`, `bdusty_contract.h`,
 `Contract.java`, anything in `contracts/gen/`): edit the TOML and run
 `make contracts`. `make test-contracts` fails if a copy is stale.
 
 ## Rules
 
 1. **Contracts follow the N-1 rule.** A receiver must accept a new value
-   before any sender emits it: ship dusty core, then the hub, then firmware,
+   before any sender emits it: ship bdusty core, then the hub, then firmware,
    then the phone, then the site. Changes are additive by default; removing
    or renaming a field needs a version bump and a release in which both are
    accepted.

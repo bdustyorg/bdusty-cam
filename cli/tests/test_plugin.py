@@ -1,4 +1,4 @@
-"""Smoke tests for the `dusty cam` plugin and the standalone `dusty-cam` command.
+"""Smoke tests for the `bdusty cam` plugin and the standalone `bdusty-cam` command.
 
 The behaviour of the generator itself is tested from the firmware side
 (firmware/cameras/*/tests/test_dustygen*.py), against the real camera manifests.
@@ -18,7 +18,7 @@ CLI = Path(__file__).resolve().parents[1]
 REPO = CLI.parent
 sys.path.insert(0, str(CLI))
 
-from dusty_cam import cli, plugin, register  # noqa: E402
+from bdusty_cam import cli, plugin, register  # noqa: E402
 
 
 def _options(parser):
@@ -26,8 +26,8 @@ def _options(parser):
 
 
 def _core_like_parser():
-    """What the dusty core does: a top-level parser with subcommands."""
-    top = argparse.ArgumentParser(prog='dusty')
+    """What the bdusty core does: a top-level parser with subcommands."""
+    top = argparse.ArgumentParser(prog='bdusty')
     subs = top.add_subparsers(dest='command')
     return top, subs
 
@@ -54,9 +54,9 @@ def test_cam_carries_exactly_the_standalone_flags():
 
 
 def test_plugin_module_is_what_the_entry_point_names():
-    # pyproject.toml: [project.entry-points."dusty.plugins"] cam = "dusty_cam.plugin"
+    # pyproject.toml: [project.entry-points."bdusty.plugins"] cam = "bdusty_cam.plugin"
     text = (CLI / 'pyproject.toml').read_text()
-    assert 'cam = "dusty_cam.plugin"' in text
+    assert 'cam = "bdusty_cam.plugin"' in text
     assert plugin.NAME == 'cam'
     assert callable(plugin.register)
 
@@ -82,29 +82,29 @@ def test_func_runs_the_command(tmp_path, monkeypatch, capsys):
 
 def _run(*argv, **env):
     e = dict(os.environ, PYTHONPATH=str(CLI), **env)
-    return subprocess.run([sys.executable, '-m', 'dusty_cam', *argv],
+    return subprocess.run([sys.executable, '-m', 'bdusty_cam', *argv],
                           env=e, capture_output=True, text=True)
 
 
 def test_standalone_help_runs():
     p = _run('--help')
     assert p.returncode == 0, p.stderr
-    assert p.stdout.startswith('usage: dusty-cam')
+    assert p.stdout.startswith('usage: bdusty-cam')
     assert '--stage-release' in p.stdout
 
 
 def test_no_hub_dir_fails_before_writing(tmp_path):
     """No SENSORHUB_DIR and no [sensorhub] dir: a loud error, and the camera
     dir is untouched (no secrets.py written)."""
-    dusty = tmp_path / 'dusty'
-    dusty.mkdir()
-    (dusty / 'config.toml').write_text('[server]\nhost = "127.0.0.1"\n')
+    bdusty = tmp_path / 'bdusty'
+    bdusty.mkdir()
+    (bdusty / 'config.toml').write_text('[server]\nhost = "127.0.0.1"\n')
     cam = tmp_path / 'cam'
     (cam / 'software' / 'app').mkdir(parents=True)
     (cam / 'camera.toml').write_text('manifest = 1\nid = "testcam"\nruntime = "micropython"\n')
     env = {k: v for k, v in os.environ.items() if k != 'SENSORHUB_DIR'}
-    env.update(PYTHONPATH=str(CLI), DUSTY_DIR=str(dusty))
-    p = subprocess.run([sys.executable, '-m', 'dusty_cam', str(cam), '--no-bundle'],
+    env.update(PYTHONPATH=str(CLI), DUSTY_DIR=str(bdusty))
+    p = subprocess.run([sys.executable, '-m', 'bdusty_cam', str(cam), '--no-bundle'],
                        env=env, capture_output=True, text=True)
     assert p.returncode != 0
     assert 'SENSORHUB_DIR' in p.stderr
@@ -112,11 +112,11 @@ def test_no_hub_dir_fails_before_writing(tmp_path):
 
 
 def test_hub_dir_from_config(tmp_path, monkeypatch):
-    dusty = tmp_path / 'dusty'
-    dusty.mkdir()
-    (dusty / 'config.toml').write_text('[sensorhub]\ndir = "%s"\n' % (tmp_path / 'hub'))
+    bdusty = tmp_path / 'bdusty'
+    bdusty.mkdir()
+    (bdusty / 'config.toml').write_text('[sensorhub]\ndir = "%s"\n' % (tmp_path / 'hub'))
     monkeypatch.delenv('SENSORHUB_DIR', raising=False)
-    monkeypatch.setattr(cli, 'DUSTY', dusty)
+    monkeypatch.setattr(cli, 'DUSTY', bdusty)
     monkeypatch.setattr(cli, '_sensorhub', None)
     assert cli.sensorhub_dir() == tmp_path / 'hub'
 
